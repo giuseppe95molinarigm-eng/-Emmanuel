@@ -5,6 +5,7 @@
 %COPYRIGHT Copyright © 2016, 2026 – Heath Semple
 %DISCLAIMER The recipes and information in this book are for general information only and are not medical or nutritional advice. Talk to your doctor or a registered dietitian before making major changes to your diet, especially if you have a medical condition, are pregnant or are trying to lose a significant amount of weight. Check every ingredient label if you or anyone you are cooking for has a food allergy or intolerance. Serving sizes and times are approximate.
 %TOCDEPTH 2
+%RECIPEBREAK 1
 
 # Introduction
 

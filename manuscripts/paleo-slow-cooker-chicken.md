@@ -4,6 +4,7 @@
 %COPYRIGHT Copyright © 2016, 2026 – Heath Semple
 %DISCLAIMER The recipes and information in this book are for general information only and are not medical or nutritional advice. Talk to your doctor or a registered dietitian before making major changes to your diet, especially if you have a medical condition or are pregnant. Always follow the manufacturer's instructions for your slow cooker. Check every ingredient label if you or anyone you are cooking for has a food allergy or intolerance. Cooking times vary between slow cooker models, so always check that chicken has reached a safe internal temperature of 165°F (74°C) before serving.
 %TOCDEPTH 2
+%RECIPEBREAK 1
 
 # Introduction
 

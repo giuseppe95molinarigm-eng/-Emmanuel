@@ -82,6 +82,8 @@ if (!SIMPLE) for (const e of tocEntries) {
 // ---------- body ----------
 const body = [];
 let numInstance = 0, inNumbered = false, para = [];
+const RECIPEBREAK = !!meta.RECIPEBREAK;
+let afterChapter = false;
 function flush() {
   if (para.length) {
     body.push(new Paragraph({ style: "Body", children: inline(para.join(" ")) }));
@@ -100,12 +102,14 @@ for (; i < lines.length; i++) {
     const notoc = (lines[i + 1] || "").trim() === "%NOTOC";
     if (body.length && !SIMPLE) body.push(new Paragraph({ children: [new PageBreak()] }));
     const kids = idForLine[i] ? [new Bookmark({ id: idForLine[i], children: [new TextRun(m[1])] })] : [new TextRun(m[1])];
+    afterChapter = true;
     body.push(new Paragraph(notoc
       ? { style: "ChapterNoToc", children: kids }
       : { heading: HeadingLevel.HEADING_1, children: kids }));
     continue;
   }
-  if ((m = line.match(/^## (.*)$/))) { flush(); body.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: idForLine[i] ? [new Bookmark({ id: idForLine[i], children: inline(m[1]) })] : inline(m[1]) })); continue; }
+  if ((m = line.match(/^## (.*)$/))) { flush(); const pb = RECIPEBREAK && !afterChapter; afterChapter = false; body.push(new Paragraph({ heading: HeadingLevel.HEADING_2, pageBreakBefore: pb, children: idForLine[i] ? [new Bookmark({ id: idForLine[i], children: inline(m[1]) })] : inline(m[1]) })); continue; }
+  afterChapter = false;
   if ((m = line.match(/^### (.*)$/))) { flush(); body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, children: inline(m[1]) })); continue; }
   if ((m = line.match(/^#### (.*)$/))) { flush(); body.push(new Paragraph({ style: "Label", children: inline(m[1]) })); continue; }
   if ((m = line.match(/^\^ (.*)$/))) { flush(); body.push(new Paragraph({ style: "Meta", children: inline(m[1]) })); continue; }
