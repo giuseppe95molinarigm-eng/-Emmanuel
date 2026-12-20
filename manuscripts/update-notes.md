@@ -9,9 +9,9 @@
 - Copyright line updated to show the original year plus 2026 (for example, "Copyright © 2015, 2026"), with a "Revised and Updated Edition" label on the title page.
 - An additional disclaimer added to each book's copyright page (business, medical/nutritional or food safety, as appropriate).
 - A new hyperlinked table of contents that works on Kindle and in Word. Page numbers were removed from the contents, since Kindle text reflows and page numbers don't apply.
-- Consistent 6 x 9 in. layout with Garamond body text, small-caps headings and a page break before every chapter.
+- Consistent 6 x 9 in. layout with Garamond body text, small-caps headings and a page break before every chapter. In both cookbooks, each recipe also starts on its own page.
 - Review request page refreshed ("honest review" instead of "positive review", in line with Amazon's review guidelines), with secure https links to each book's existing Amazon page.
-- A new book description (blurb) for each title, supplied in a separate file.
+- A new book description (blurb) for each title, supplied as a separate Word file for each book.
 
 # The Solo Entrepreneur
 
