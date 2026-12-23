@@ -1,5 +1,5 @@
 // Full-color cookbook interior for KDP paperback (8 x 10 in trim, with bleed).
-// Usage: node design/layout.js <salad|paleo> [--html-only]
+// Usage: node design/layout.js <salad|paleo> [--html-only | --epub]
 // Reads manuscripts/<book>.md, design/<book>-recipes.json and photos from design/photos/<book>/.
 const fs = require("fs");
 const path = require("path");
@@ -11,6 +11,7 @@ const BOOKS = {
     md: "manuscripts/salad-of-the-week.md",
     data: "design/salad-recipes.json",
     out: "output/print/Salad of the Week - Paperback Interior 8x10 Color.pdf",
+    epub: "output/kindle/Salad of the Week - Kindle.epub",
     runTitle: "Salad of the Week",
     badgeLabel: "Week",
     badgeFromMeta: true,
@@ -20,6 +21,7 @@ const BOOKS = {
     md: "manuscripts/paleo-slow-cooker-chicken.md",
     data: "design/paleo-recipes.json",
     out: "output/print/41 Amazing Paleo Slow Cooker Chicken Recipes - Paperback Interior 8x10 Color.pdf",
+    epub: "output/kindle/41 Amazing Paleo Slow Cooker Chicken Recipes - Kindle.epub",
     runTitle: "Paleo Slow Cooker Chicken",
     badgeLabel: "Recipe",
     badgeFromMeta: false,
@@ -390,6 +392,11 @@ body { font-family: "Source Serif 4", serif; color: #2b2b28; -webkit-print-color
 .op-intro p { font: 400 10.2pt/1.55 "Source Serif 4"; margin: 0 0 0.1in; color: #3a3a35; }
 .op-count { font: italic 300 13pt "Fraunces"; color: #55554e; }
 `;
+
+if (process.argv.includes("--epub")) {
+  require("./epub")({ B, bookKey, meta, chapters, recipeData, photoFor, slug, inline, ingredient, parseMeta, fancyTitle, ROOT });
+  return;
+}
 
 // ---------------- render ----------------
 function sheet(p, side, inner) {
