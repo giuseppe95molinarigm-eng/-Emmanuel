@@ -347,7 +347,7 @@ body { font-family: "Source Serif 4", serif; color: #2b2b28; -webkit-print-color
 .sheet.c5 .step p { font-size: 8.6pt; line-height: 1.34; } .sheet.c5 .ing li { font-size: 7.7pt; line-height: 1.25; padding: 0.028in 0; } .sheet.c5 .tip p { font-size: 8.2pt; }
 
 /* ---- text pages ---- */
-.flow { font: 400 10.5pt/1.55 "Source Serif 4"; color: #2b2b28; }
+.flow { font: 400 10.4pt/1.5 "Source Serif 4"; color: #2b2b28; }
 .flow p { margin: 0 0 0.12in; text-align: justify; hyphens: auto; }
 .flow h3 { font: 400 15pt/1.2 "Fraunces"; color: ${T.ink}; margin: 0.26in 0 0.09in; }
 .flow h4 { font: 600 7.3pt/1 "Jost"; letter-spacing: 0.3em; text-transform: uppercase; color: ${T.ink}; margin: 0.2in 0 0.08in; }
@@ -461,7 +461,7 @@ function sheet(p, side, inner) {
         }
         continue;
       }
-      if (p.startRight && pn % 2 === 1) blank();
+      // chapters start on the next page (no forced recto), so no blank pages are added
       if (!p.flow) {
         const { s, trim } = newSheet(p.kind);
         trim.insertAdjacentHTML("beforeend", p.html);
